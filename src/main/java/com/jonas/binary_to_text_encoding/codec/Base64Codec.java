@@ -12,6 +12,15 @@ public class Base64Codec implements BinaryTextCodec {
 
 	private static final char PAD = '=';
 
+	private static final int[] VALUES = new int[256];
+
+	static {
+		java.util.Arrays.fill(VALUES, -1);
+		for (int v = 0; v < ALPHABET.length(); v++) {
+			VALUES[ALPHABET.charAt(v)] = v;
+		}
+	}
+
 	@Override
 	public String encode(byte[] data) {
 		StringBuilder out = new StringBuilder((data.length + 2) / 3 * 4);
@@ -42,7 +51,74 @@ public class Base64Codec implements BinaryTextCodec {
 
 	@Override
 	public byte[] decode(String text) {
-		throw new UnsupportedOperationException("Base64 decoding is implemented in Step 3");
+		String clean = removeWhitespace(text);
+
+		int bodyLength = clean.length();
+		while (bodyLength > 0 && clean.charAt(bodyLength - 1) == PAD) {
+			bodyLength--;
+		}
+		int padding = clean.length() - bodyLength;
+		if (padding > 2) {
+			throw new InvalidEncodingException("Too much padding: at most two '=' are allowed");
+		}
+
+		int[] sextets = new int[bodyLength];
+		for (int i = 0; i < bodyLength; i++) {
+			char c = clean.charAt(i);
+			if (c == PAD) {
+				throw new InvalidEncodingException("Padding '=' is in the wrong place (position " + (i + 1) + ")");
+			}
+			int value = c < VALUES.length ? VALUES[c] : -1;
+			if (value < 0) {
+				throw new InvalidEncodingException("Invalid character '" + c + "' at position " + (i + 1));
+			}
+			sextets[i] = value;
+		}
+
+		int rest = bodyLength % 4;
+		if (padding > 0 && clean.length() % 4 != 0) {
+			throw new InvalidEncodingException("Incomplete padding: with '=' the length must be a multiple of 4");
+		}
+		if (rest == 1) {
+			throw new InvalidEncodingException("Invalid length: one leftover character cannot form a byte");
+		}
+
+		int fullGroups = bodyLength / 4;
+		byte[] out = new byte[fullGroups * 3 + (rest == 0 ? 0 : rest - 1)];
+		int o = 0;
+		int s = 0;
+		for (int g = 0; g < fullGroups; g++, s += 4) {
+			int group = sextets[s] << 18 | sextets[s + 1] << 12 | sextets[s + 2] << 6 | sextets[s + 3];
+			out[o++] = (byte) (group >> 16);
+			out[o++] = (byte) (group >> 8);
+			out[o++] = (byte) group;
+		}
+		if (rest == 2) {
+			if ((sextets[s + 1] & 0x0F) != 0) {
+				throw new InvalidEncodingException("Unused trailing bits are not zero");
+			}
+			out[o] = (byte) (sextets[s] << 2 | sextets[s + 1] >> 4);
+		}
+		else if (rest == 3) {
+			if ((sextets[s + 2] & 0x03) != 0) {
+				throw new InvalidEncodingException("Unused trailing bits are not zero");
+			}
+			int group = sextets[s] << 10 | sextets[s + 1] << 4 | sextets[s + 2] >> 2;
+			out[o++] = (byte) (group >> 8);
+			out[o] = (byte) group;
+		}
+		return out;
+	}
+
+	private static String removeWhitespace(String text) {
+		StringBuilder sb = new StringBuilder(text.length());
+		for (int i = 0; i < text.length(); i++) {
+			char c = text.charAt(i);
+			if (c != ' ' && c != '\t' && c != '\r' && c != '\n') {
+				sb.append(c);
+			}
+		}
+		return sb.toString();
 	}
 
 	static void main() {
