@@ -263,10 +263,10 @@ Eight steps, built from the inside out, each ending in something you can run or 
 
 ### Step 6: Base62 codec
 
-- [ ] Write the encoder: count leading zero bytes, then repeated division by 62 on the byte array (B62-2, B62-3, B62-4, B62-5, B62-7)
-- [ ] Write the decoder: leading `0` characters, then multiply by 62 and add, with the invalid-character check (B62-6, ERR-2)
-- [ ] Unit-test every row of the Base62 acceptance table against the core
-- [ ] Add the reference comparison test using `BigInteger`, and confirm program code never uses it (B62-1)
+- [x] Write the encoder: count leading zero bytes, then repeated division by 62 on the byte array (B62-2, B62-3, B62-4, B62-5, B62-7)
+- [x] Write the decoder: leading `0` characters, then multiply by 62 and add, with the invalid-character check (B62-6, ERR-2)
+- [x] Unit-test every row of the Base62 acceptance table against the core
+- [x] Add the reference comparison test using `BigInteger`, and confirm program code never uses it (B62-1)
 
 ### Step 7: The `--base` option
 
