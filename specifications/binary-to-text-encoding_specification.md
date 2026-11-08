@@ -255,11 +255,11 @@ Eight steps, built from the inside out, each ending in something you can run or 
 
 ### Step 5: File commands
 
-- [ ] Add `encode-file` and `decode-file` with `--input` and `--output`, writing encoded output as one line (FILE-1, FILE-2, FILE-3, FILE-10)
-- [ ] Check the paths: missing or unreadable input, unwritable output, same file for both, and the 50 MB limit (FILE-5, FILE-7, ERR-6, ERR-7)
-- [ ] Ask for confirmation before overwriting an existing output file (FILE-4)
-- [ ] Show input and output sizes on success, and create no output file when a decode fails (FILE-6, ERR-8)
-- [ ] Test a binary file round trip and an empty file (FILE-8, FILE-9)
+- [x] Add `encode-file` and `decode-file` with `--input` and `--output`, writing encoded output as one line (FILE-1, FILE-2, FILE-3, FILE-10)
+- [x] Check the paths: missing or unreadable input, unwritable output, same file for both, and the 50 MB limit (FILE-5, FILE-7, ERR-6, ERR-7)
+- [x] Ask for confirmation before overwriting an existing output file (FILE-4)
+- [x] Show input and output sizes on success, and create no output file when a decode fails (FILE-6, ERR-8)
+- [x] Test a binary file round trip and an empty file (FILE-8, FILE-9)
 
 ### Step 6: Base62 codec
 
