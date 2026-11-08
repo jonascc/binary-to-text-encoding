@@ -229,29 +229,29 @@ Eight steps, built from the inside out, each ending in something you can run or 
 
 ### Step 1: Project setup
 
-- [ ] Turn off the web server, the banner and the startup log lines on the console (APP-2, APP-5)
-- [ ] Build the JAR, run it, and confirm the prompt appears and `help` and `exit` work (APP-3, APP-4, UI-1, UI-3)
+- [x] Turn off the web server, the banner and the startup log lines on the console (APP-2, APP-5)
+- [x] Build the JAR, run it, and confirm the prompt appears and `help` and `exit` work (APP-3, APP-4, UI-1, UI-3)
 
 ### Step 2: Base64 encoder
 
-- [ ] Define the codec interface in plain Java: encode bytes to a string, decode a string to bytes (ALG-6, B62-8)
-- [ ] Write the encoder: 3-byte groups, the alphabet table, and padding for 1 or 2 leftover bytes (ALG-2, ALG-3, ALG-4)
-- [ ] Unit-test every Encode row of the first acceptance table, including `////` and `++++`
+- [x] Define the codec interface in plain Java: encode bytes to a string, decode a string to bytes (ALG-6, B62-8)
+- [x] Write the encoder: 3-byte groups, the alphabet table, and padding for 1 or 2 leftover bytes (ALG-2, ALG-3, ALG-4)
+- [x] Unit-test every Encode row of the first acceptance table, including `////` and `++++`
 
 ### Step 3: Base64 decoder
 
-- [ ] Decode full groups and padded final groups (ALG-5)
-- [ ] Accept input without padding (ALG-8)
-- [ ] Add validation: whitespace removal, invalid characters with their position, length, padding placement and trailing bits (ERR-1, ERR-2, ERR-3, ERR-4, ERR-11)
-- [ ] Unit-test every Decode row of the first acceptance table
-- [ ] Add the reference comparison test against `java.util.Base64`, and confirm program code never calls it (ALG-1)
+- [x] Decode full groups and padded final groups (ALG-5)
+- [x] Accept input without padding (ALG-8)
+- [x] Add validation: whitespace removal, invalid characters with their position, length, padding placement and trailing bits (ERR-1, ERR-2, ERR-3, ERR-4, ERR-11)
+- [x] Unit-test every Decode row of the first acceptance table
+- [x] Add the reference comparison test against `java.util.Base64`, and confirm program code never calls it (ALG-1)
 
 ### Step 4: Text commands
 
-- [ ] Add `encode-text` and `decode-text` with `--text` and `-t`, each with a description (TXT-1, TXT-2, TXT-3, TXT-4, TXT-5, UI-7, UI-8)
-- [ ] Decode UTF-8 strictly and show the "not text" message for invalid bytes (TXT-6, ERR-5)
-- [ ] Print each result on its own line after a label (UI-5)
-- [ ] Turn every failure into a plain message with no stack trace, and check the prompt returns (ERR-9, ERR-10, UI-2, UI-4)
+- [x] Add `encode-text` and `decode-text` with `--text` and `-t`, each with a description (TXT-1, TXT-2, TXT-3, TXT-4, TXT-5, UI-7, UI-8)
+- [x] Decode UTF-8 strictly and show the "not text" message for invalid bytes (TXT-6, ERR-5)
+- [x] Print each result on its own line after a label (UI-5)
+- [x] Turn every failure into a plain message with no stack trace, and check the prompt returns (ERR-9, ERR-10, UI-2, UI-4)
 
 ### Step 5: File commands
 
