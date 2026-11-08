@@ -276,6 +276,6 @@ Eight steps, built from the inside out, each ending in something you can run or 
 
 ### Step 8: Final check
 
-- [ ] Walk through both acceptance tables in the running shell
-- [ ] Check that Ctrl+D ends the program cleanly with exit code 0 (UI-6, APP-4)
-- [ ] Run the full build and all tests from a clean checkout with the Gradle wrapper (APP-6)
+- [x] Walk through both acceptance tables in the running shell
+- [x] Check that Ctrl+D ends the program cleanly with exit code 0 (UI-6, APP-4)
+- [x] Run the full build and all tests from a clean checkout with the Gradle wrapper (APP-6)
