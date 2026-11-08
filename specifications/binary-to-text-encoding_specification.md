@@ -270,9 +270,9 @@ Eight steps, built from the inside out, each ending in something you can run or 
 
 ### Step 7: The `--base` option
 
-- [ ] Add `--base` and `-b` to the two text commands, defaulting to 64, and select the codec from it (UI-9, TXT-1, TXT-2)
-- [ ] Reject any value other than 64 or 62 with a message listing both (ERR-12)
-- [ ] Check a round trip with `--base 62` in the running shell (TXT-7)
+- [x] Add `--base` and `-b` to the two text commands, defaulting to 64, and select the codec from it (UI-9, TXT-1, TXT-2)
+- [x] Reject any value other than 64 or 62 with a message listing both (ERR-12)
+- [x] Check a round trip with `--base 62` in the running shell (TXT-7)
 
 ### Step 8: Final check
 
