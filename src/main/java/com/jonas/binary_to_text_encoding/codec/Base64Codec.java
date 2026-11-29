@@ -23,7 +23,7 @@ public class Base64Codec implements BinaryTextCodec {
 
 	@Override
 	public String encode(byte[] data) {
-		StringBuilder out = new StringBuilder((data.length + 2) / 3 * 4);
+		StringBuilder out = new StringBuilder(Math.ceilDiv(data.length, 3) * 4);
 		int i = 0;
 		for (; i + 3 <= data.length; i += 3) {
 			int group = (data[i] & 0xFF) << 16 | (data[i + 1] & 0xFF) << 8 | (data[i + 2] & 0xFF);
@@ -121,8 +121,16 @@ public class Base64Codec implements BinaryTextCodec {
 		return sb.toString();
 	}
 
-	static void main() {
-		Base64Codec base64Codec = new Base64Codec();
-		base64Codec.encode("////".getBytes(StandardCharsets.UTF_8));
-	}
+//	static void main() {
+//		Base64Codec base64Codec = new Base64Codec();
+//		base64Codec.encode("////".getBytes(StandardCharsets.UTF_8));
+//	}
+
+//	static void main() {
+//		byte b = -100;
+//		int i = b & 0xFF;
+//		String negativeBinaryString = Integer.toBinaryString(i);
+//		System.out.println(negativeBinaryString);
+//		"ç".getBytes(StandardCharsets.UTF_8);
+//	}
 }
